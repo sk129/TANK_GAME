@@ -25,7 +25,7 @@ function makeGame(room) {
     mode: room.mode, status: "playing", map: createMap(),
     players: [...room.players.values()].map((p,i)=>makeTank(p.id,p.name,i)),
     enemies: room.mode === "coop" ? Array.from({length:6},(_,i)=>makeTank("bot"+i,"BOT",i,true)) : [],
-    bullets: [], startedAt: now(), wave: 1, nextEnemyAt: now()+5000, winner: null
+    bullets: [], startedAt: now(), simTime: 0, mapDirty: true, wave: 1, nextEnemyAt: now()+5000, winner: null
   };
   // Enemies spawn from top edge, not from player spawn locations.
   room.game.enemies.forEach((e,i)=>{e.x=(3+i*3)*WORLD.tile+16;e.y=2*WORLD.tile+16;e.dir="down";});
@@ -99,7 +99,7 @@ function updateBullets(room,dt) {
     b.x+=b.vx*dt; b.y+=b.vy*dt;
     if(now()-b.born>BULLET.life || solidAt(game,b.x,b.y)) {
       const tx=Math.floor(b.x/WORLD.tile),ty=Math.floor(b.y/WORLD.tile);
-      if(game.map[ty]?.[tx]===1) game.map[ty][tx]=0;
+      if(game.map[ty]?.[tx]===1) { game.map[ty][tx]=0; game.mapDirty=true; }
       continue;
     }
     let hit=false;
@@ -125,9 +125,10 @@ function respawnPlayers(game) {
 }
 function tick(room,dt) {
   const g=room.game;if(!g || g.status!=="playing")return;
+  g.simTime=(g.simTime||0)+dt*1000;
   [...g.players,...g.enemies].forEach(t=>moveTank(g,t,dt));
   updateBullets(room,dt);respawnPlayers(g);
-  if(g.mode==="coop" && g.enemies.length===0) {
+  if(g.mode==="coop" && g.enemies.every(e=>!e.alive)) {
     g.wave++;g.enemies=Array.from({length:Math.min(4+g.wave*2,14)},(_,i)=>makeTank("bot"+g.wave+"_"+i,"BOT",i,true));
     g.enemies.forEach((e,i)=>{e.x=(2+i*2.5)*WORLD.tile+16;e.y=2*WORLD.tile+16;e.dir="down";});
   }
@@ -136,13 +137,15 @@ function tick(room,dt) {
     if(g.players.length>1 && alive.length<=1){g.status="finished";g.winner=alive[0]?.name||"Ничья";}
   }
 }
-function snapshot(room) {
+function snapshot(room,forceMap=false) {
   const g=room.game;if(!g)return null;
-  return {
-    mode:g.mode,status:g.status,wave:g.wave,winner:g.winner,map:g.map,
+  const snap={
+    t:Math.round(g.simTime||0),mode:g.mode,status:g.status,wave:g.wave,winner:g.winner,
     players:g.players.map(({id,name,x,y,dir,hp,maxHp,alive,score,colorIndex})=>({id,name,x,y,dir,hp,maxHp,alive,score,colorIndex})),
     enemies:g.enemies.map(({id,x,y,dir,hp,alive})=>({id,x,y,dir,hp,alive})),
     bullets:g.bullets.map(({id,x,y,team})=>({id,x,y,team}))
   };
+  if(forceMap||g.mapDirty)snap.map=g.map;
+  return snap;
 }
 module.exports={makeGame,tick,snapshot};

@@ -32,7 +32,7 @@ io.on("connection",socket=>{
     room.host=socket.id;socket.join(room.code);socket.data.role="host";socket.data.room=room.code;
     cb?.({ok:true,code:room.code,mode:room.mode,players:[...room.players.values()].map(p=>({id:p.id,name:p.name}))});
     emitLobby(room);
-    if(room.game)socket.emit("game:snapshot",snapshot(room));
+    if(room.game)socket.emit("game:snapshot",snapshot(room,true));
   });
   socket.on("player:join",(data={},cb)=>{
     const room=getRoom(data.code),result=joinRoom(room,data.name,socket.id);
@@ -104,10 +104,20 @@ io.on("connection",socket=>{
 });
 
 let last=Date.now(),snapAccumulator=0;
+const snapStep=1/SNAPSHOT_RATE;
 setInterval(()=>{
-  const t=Date.now(),dt=Math.min((t-last)/1000,0.05);last=t;snapAccumulator+=dt;
-  for(const room of require("./rooms").rooms.values())if(room.game)tick(room,dt);
-  if(snapAccumulator>=1/SNAPSHOT_RATE){snapAccumulator=0;for(const room of require("./rooms").rooms.values())if(room.game)io.to(room.code).emit("game:snapshot",snapshot(room));}
+  const t=Date.now(),dt=Math.min((t-last)/1000,0.1);last=t;snapAccumulator+=dt;
+  const allRooms=require("./rooms").rooms.values();
+  for(const room of allRooms)if(room.game)tick(room,dt);
+  if(snapAccumulator>=snapStep){
+    snapAccumulator=Math.min(snapAccumulator-snapStep,snapStep);
+    for(const room of require("./rooms").rooms.values()){
+      if(room.game){
+        io.to(room.code).emit("game:snapshot",snapshot(room));
+        room.game.mapDirty=false;
+      }
+    }
+  }
 },1000/TICK_RATE);
 
 const PORT=process.env.PORT||3000;

@@ -20,9 +20,9 @@ $("join").onclick=()=>{
 function send(){if(joined&&socket.connected)socket.emit("player:input",keys);}
 document.querySelectorAll("[data-key]").forEach(btn=>{
  const k=btn.dataset.key;
- const down=e=>{e.preventDefault();keys[k]=true;btn.classList.add("active");send();};
- const up=e=>{e.preventDefault();keys[k]=false;btn.classList.remove("active");send();};
- btn.addEventListener("pointerdown",down);["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev,up));
+ const down=e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId);}catch{}if(!keys[k]){keys[k]=true;btn.classList.add("active");send();}};
+ const up=e=>{e.preventDefault();if(keys[k]){keys[k]=false;btn.classList.remove("active");send();}};
+ btn.addEventListener("pointerdown",down);["pointerup","pointercancel"].forEach(ev=>btn.addEventListener(ev,up));
 });
 socket.on("connect",()=>{
  $("connection").textContent="ПОДКЛЮЧЕНО";

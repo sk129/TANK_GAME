@@ -1,6 +1,6 @@
 module.exports = {
-  TICK_RATE: 20,
-  SNAPSHOT_RATE: 15,
+  TICK_RATE: 40,
+  SNAPSHOT_RATE: 20,
   MAX_PLAYERS: 4,
   ROOM_CODE_LENGTH: 4,
   WORLD: { cols: 26, rows: 18, tile: 32 },
