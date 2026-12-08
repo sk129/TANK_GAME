@@ -10,4 +10,5 @@ function drawPreview(){
  ctx.fillStyle="#fff2a8";[[190,275],[285,275],[470,160]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();});
 }
 drawPreview();
+if(window.TANK_PARTY_SERVER)fetch(window.TANK_PARTY_SERVER+"/health",{mode:"no-cors"}).catch(()=>{});
 $("create").onclick=()=>{location.href="lobby.html?create=1";};

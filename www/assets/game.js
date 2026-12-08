@@ -1,11 +1,12 @@
 const $=id=>document.getElementById(id),socket=io(window.TANK_PARTY_SERVER,{transports:["websocket","polling"],reconnection:true});
 const canvas=$("game"),ctx=canvas.getContext("2d"),T=32;
-let state=null,started=false;
+let state=null;
 socket.on("connect",()=>socket.emit("host:resume",{code:sessionStorage.getItem("tpRoomCode"),hostToken:sessionStorage.getItem("tpHostToken")},res=>{
  if(!res?.ok){$("gameMessage").hidden=false;$("gameMessage").textContent="НЕ УДАЛОСЬ ПОДКЛЮЧИТЬ ХОСТА";return;}
+ if(!state)$("gameMessage").textContent="ЗАГРУЗКА АРЕНЫ...";
 }));
-socket.on("game:snapshot",s=>{state=s;started=true;$("gameMessage").hidden=true;$("hud").textContent=`${s.mode==="coop"?"КОМАНДА":"PVP"} · ВОЛНА ${s.wave||1}`;});
-socket.on("game:start",()=>{started=true;$("gameMessage").textContent="ЗАГРУЗКА АРЕНЫ...";});
+socket.on("disconnect",()=>{$("gameMessage").hidden=false;$("gameMessage").textContent="ПЕРЕПОДКЛЮЧЕНИЕ...";});
+socket.on("game:snapshot",s=>{state=s;$("gameMessage").hidden=true;$("hud").textContent=`${s.mode==="coop"?"КОМАНДА":"PVP"} · ВОЛНА ${s.wave||1}`;});
 socket.on("game:reset",()=>location.href="index.html");
 socket.on("room:closed",()=>{$("gameMessage").hidden=false;$("gameMessage").textContent="КОМНАТА ЗАКРЫТА";});
 $("exit").onclick=()=>location.href="index.html";
