@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лобби — TANK PARTY</title><link rel="stylesheet" href="assets/style.css"></head>
+<body class="lobby-page"><header><a class="brand" href="./">TANK<span>PARTY</span></a><div>КОМНАТА / LOBBY</div></header>
+<main class="lobby">
+<div class="panel"><div class="eyebrow">ПРИСОЕДИНЯЙТЕСЬ К БОЮ</div><h1>КОД КОМНАТЫ</h1><div id="code" class="big-code">----</div><div id="qr" class="qr"></div><p id="controllerLink" class="muted"></p></div>
+<div class="panel"><h2>ИГРОКИ <span id="count">0/4</span></h2><div id="players" class="players">Ожидаем игроков...</div>
+<h2>РЕЖИМ ИГРЫ</h2><div class="mode-picker"><button data-mode="coop" class="selected">КОМАНДА</button><button data-mode="pvp">PVP</button></div>
+<button id="start" class="primary wide">НАЧАТЬ БОЙ</button><p id="message" class="muted">Для запуска нужен хотя бы один подключённый игрок.</p></div>
+</main>
+<script src="config.js"></script><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script><script src="assets/lobby.js"></script></body></html>

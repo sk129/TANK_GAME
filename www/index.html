@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TANK PARTY</title><link rel="stylesheet" href="assets/style.css"></head>
+<body class="host-page">
+<header><a class="brand" href="./">TANK<span>PARTY</span></a><div class="status"><i></i> ARCADE ONLINE</div></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">RETRO ARCADE · LOCAL MULTIPLAYER</div>
+  <h1>СОБЕРИ<br><span>СВОЙ ОТРЯД</span></h1>
+  <p>Классические танковые сражения. Один экран — до четырёх телефонов-геймпадов.</p>
+  <div class="actions"><button id="create" class="primary">СОЗДАТЬ КОМНАТУ</button><a class="secondary" href="controller.html">Я ИГРОК — ПОДКЛЮЧИТЬСЯ</a></div>
+  <div id="error" class="error"></div>
+</section>
+<section class="arena">
+  <canvas id="preview" width="640" height="420"></canvas>
+  <div class="arena-label">TANK PARTY / BATTLE ARENA</div>
+</section>
+</main>
+<footer>ИГРАЙ ВМЕСТЕ · 1–4 ИГРОКА · БРАУЗЕРНАЯ ИГРА</footer>
+<script src="config.js"></script><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="assets/home.js"></script>
+</body></html>

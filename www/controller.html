@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Геймпад — TANK PARTY</title><link rel="stylesheet" href="assets/style.css"></head>
+<body class="controller-page"><main class="controller-shell">
+<div class="brand">TANK<span>PARTY</span></div>
+<section id="joinPanel" class="join-panel"><h1>ПОДКЛЮЧИТЬСЯ</h1><input id="playerName" maxlength="16" placeholder="Имя игрока"><input id="roomCode" maxlength="4" inputmode="numeric" placeholder="КОД КОМНАТЫ"><button id="join" class="primary wide">ВОЙТИ В ИГРУ</button><p id="joinError" class="error"></p></section>
+<section id="padPanel" hidden><div class="pad-top"><strong id="playerLabel">ИГРОК</strong><span id="connection">ПОДКЛЮЧЕНО</span></div>
+<div class="pad-controls"><div class="dpad"><button data-key="up" class="up">▲</button><button data-key="left" class="left">◀</button><button data-key="down" class="down">▼</button><button data-key="right" class="right">▶</button></div><button data-key="fire" class="fire">ОГОНЬ</button></div>
+<p class="pad-tip">Удерживай стрелки для движения. Нажми и удерживай «Огонь».</p></section>
+</main>
+<script src="config.js"></script><script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="assets/controller.js"></script></body></html>
